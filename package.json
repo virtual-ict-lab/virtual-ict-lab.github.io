@@ -6,7 +6,8 @@
   "scripts": {
     "start": "bunx --bun astro dev",
     "build": "bunx --bun astro build",
-    "serve": "bunx --bun astro preview"
+    "serve": "bunx --bun astro preview",
+    "check": "bun install --frozen-lockfile && bun run build && bun test tests"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",

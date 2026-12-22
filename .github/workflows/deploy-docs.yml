@@ -30,12 +30,10 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
-      - name: Install Deps
-        run: bun install --frozen-lockfile
-
-      - name: Build Docs
+      # Install, build and test, the same as before pushing
+      - name: Build and Test
         run: |-
-          bun run build
+          bun run check
           > build/.nojekyll
 
       - name: Upload Site
