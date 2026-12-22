@@ -40,3 +40,13 @@
 .footnote-source-preview p {
   margin: 0.5rem 0;
 }
+
+/* 日本語の長いタイトルには既定の大きさ(タイトル3rem，h2 2rem)が大きすぎる */
+article header h1[class*='title_'] {
+  font-size: 2rem;
+}
+
+.markdown {
+  --ifm-h2-font-size: 1.5rem;
+  --ifm-h3-font-size: 1.25rem;
+}
