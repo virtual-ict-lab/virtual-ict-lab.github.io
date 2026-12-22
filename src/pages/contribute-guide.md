@@ -1,4 +1,6 @@
 ---
+layout: ../layouts/Page.astro
+title: 記事を書く
 ---
 
 # 記事を書く
@@ -34,7 +36,7 @@ mainブランチには直でPushしないでください！！
 
 ```bash title="Bash"
 bun install --frozen-lockfile
-NODE_OPTIONS=--max_old_space_size=8192 bun run build
+bun run build
 ```
 
 ## 記事を書く際のガイド

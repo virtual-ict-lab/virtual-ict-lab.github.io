@@ -1,0 +1,8 @@
+---
+import { tagSlug } from '../lib/posts'
+
+const { name, count } = Astro.props as { name: string; count?: number }
+---
+<a class="rounded border border-neutral-300 px-2 py-0.5 text-sm hover:border-primary hover:text-primary dark:border-neutral-600" href={`/posts/tags/${tagSlug(name)}`}>
+  {name}{count && <span class="ml-2 text-neutral-500">{count}</span>}
+</a>

@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content'
+import PostList from '../../../components/PostList.astro'
+import Blog from '../../../layouts/Blog.astro'
+import { getPosts } from '../../../lib/posts'
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return (await getCollection('authors'))
+    .filter(({ data }) => data.page)
+    .map(({ id, data }) => ({
+      params: { author: id },
+      props: { ...data, posts: posts.filter((post) => post.authors.some((author) => author.id === id)) },
+    }))
+}
+const { name, url, image_url, posts } = Astro.props
+---
+<Blog title={`${name}の記事`}>
+  <div class="mb-8 flex items-center gap-4">
+    {image_url && <img class="size-16 rounded-full" src={image_url} alt="" />}
+    <h1 class="text-[2rem] font-bold">{name}の記事（{posts.length}件）</h1>
+    {url && <a class="text-primary" href={url} target="_blank" rel="noopener noreferrer">GitHub</a>}
+  </div>
+  <PostList posts={posts} />
+</Blog>

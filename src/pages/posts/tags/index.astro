@@ -1,0 +1,11 @@
+---
+import Tag from '../../../components/Tag.astro'
+import Blog from '../../../layouts/Blog.astro'
+import { getPosts, groupByTag } from '../../../lib/posts'
+---
+<Blog title="タグ">
+  <h1 class="mb-6 text-[2rem] font-bold">タグ</h1>
+  <div class="flex flex-wrap gap-3">
+    {groupByTag(await getPosts()).map((tag) => <Tag name={tag.name} count={tag.posts.length} />)}
+  </div>
+</Blog>

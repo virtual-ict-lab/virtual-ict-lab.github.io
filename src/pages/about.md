@@ -1,4 +1,6 @@
 ---
+layout: ../layouts/Page.astro
+title: このサイトについて
 ---
 
 # このサイトについて

@@ -1,0 +1,189 @@
+@import 'tailwindcss' source(none);
+@source '../';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-primary: var(--primary);
+}
+
+:root {
+  --primary: #8839ef;
+}
+[data-theme='dark'] {
+  --primary: #cba6f7;
+  color-scheme: dark;
+}
+
+/* Not in a layer: these override the typography plugin */
+.prose {
+  --tw-prose-links: var(--primary);
+  --tw-prose-invert-links: var(--primary);
+  overflow-wrap: anywhere;
+}
+/* 日本語の長い見出しに合わせて控えめにする */
+.prose h1 {
+  font-size: 2rem;
+}
+.prose h2 {
+  font-size: 1.5rem;
+}
+.prose h3 {
+  font-size: 1.25rem;
+}
+.prose :is(h1, h2, h3, h4) {
+  scroll-margin-top: 4.5rem;
+}
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after,
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+.prose :not(pre) > code {
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  padding: 0.1rem 0.3rem;
+}
+
+.heading-anchor {
+  margin-left: 0.4rem;
+  text-decoration: none;
+  opacity: 0;
+}
+:hover > .heading-anchor,
+.heading-anchor:focus {
+  opacity: 1;
+}
+
+.admonition {
+  --accent: #54c7ec;
+  margin-block: 1.25rem;
+  border-left: 5px solid var(--accent);
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0.75rem 1rem;
+}
+.admonition > * {
+  margin-block: 0.25rem;
+}
+.admonition > .admonition-title {
+  font-weight: 700;
+}
+.admonition-tip {
+  --accent: #00a400;
+}
+.admonition-warning {
+  --accent: #e6a700;
+}
+.admonition-danger {
+  --accent: #e13238;
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.tab-list > button {
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+.tab-list > [aria-selected='true'] {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.code-block {
+  position: relative;
+  margin-block: 1.25rem;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.code-title {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+.astro-code {
+  overflow-x: auto;
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+.prose .astro-code {
+  margin: 0;
+  border-radius: 0;
+}
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+  background-color: var(--shiki-dark-bg) !important;
+  color: var(--shiki-dark) !important;
+}
+.astro-code .highlighted {
+  display: inline-block;
+  width: 100%;
+  background: rgb(128 128 128 / 0.2);
+}
+.line-numbers code {
+  counter-reset: line;
+}
+.line-numbers .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.5rem;
+  margin-right: 1rem;
+  text-align: right;
+  opacity: 0.5;
+}
+.code-copy {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  border: 1px solid rgb(128 128 128 / 0.5);
+  background: white;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  opacity: 0;
+}
+[data-theme='dark'] .code-copy {
+  background: #282a36;
+}
+.code-block:hover .code-copy,
+.code-copy:focus {
+  opacity: 1;
+}
+
+.mermaid-diagram {
+  overflow-x: auto;
+  margin-block: 1.25rem;
+}
+
+.footnote-source-preview {
+  position: fixed;
+  z-index: 30;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 0.4rem;
+  background: white;
+  padding: 0.875rem 1rem;
+  box-shadow: 0 5px 15px rgb(0 0 0 / 0.2);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+[data-theme='dark'] .footnote-source-preview {
+  background: #262626;
+}
+.footnote-source-preview p {
+  margin: 0.5rem 0;
+}
+.footnote-source-preview a {
+  color: var(--primary);
+}
