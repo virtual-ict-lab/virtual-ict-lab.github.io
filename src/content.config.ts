@@ -9,12 +9,16 @@ const blog = defineCollection({
     // The file path is the post's URL
     generateId: ({ entry }) => entry.replace(/\.mdx?$/, ''),
   }),
-  schema: z.object({
-    date: z.coerce.date(),
-    authors: z.array(reference('authors')).min(1),
-    description: z.string().optional(),
-    tags: z.array(z.string()).default([]),
-  }),
+  // `author` and `tag` are the VuePress names, still used by older posts
+  schema: z.preprocess(
+    (data: any) => ({ ...data, authors: data.authors ?? [data.author].flat(), tags: data.tags ?? data.tag }),
+    z.object({
+      date: z.coerce.date(),
+      authors: z.array(reference('authors')).min(1),
+      description: z.string().optional(),
+      tags: z.array(z.string()).default([]),
+    }),
+  ),
 })
 
 const authors = defineCollection({

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { fromVuePress } from '../../plugins/vuepress.mjs'
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content'
 
 export const tagSlug = (tag: string) =>
@@ -26,7 +27,7 @@ function lastUpdated(file: string) {
 }
 
 async function toPost(entry: CollectionEntry<'blog'>) {
-  const body = entry.body ?? ''
+  const body = fromVuePress(entry.body ?? '')
   const title = body.match(/^# (.+)$/m)?.[1].trim()
   if (!title) throw new Error(`${entry.filePath}: a "# title" heading is required`)
   const marker = entry.filePath!.endsWith('.mdx') ? /\{\/\*\s*truncate\s*\*\/\}/ : /<!--\s*truncate\s*-->/

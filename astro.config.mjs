@@ -7,6 +7,7 @@ import rehypeKatex from 'rehype-katex'
 import remarkDirective from 'remark-directive'
 import remarkMath from 'remark-math'
 import { codeMeta, remarkSite } from './plugins/markdown.mjs'
+import { remarkVuePress } from './plugins/vuepress.mjs'
 import siteOutputs from './plugins/site-outputs.mjs'
 
 export default defineConfig({
@@ -20,7 +21,7 @@ export default defineConfig({
   vite: { plugins: [tailwindcss()] },
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkMath, remarkDirective, remarkSite],
+      remarkPlugins: [remarkVuePress, remarkMath, remarkDirective, remarkSite],
       rehypePlugins: [rehypeKatex],
       remarkRehype: { footnoteLabel: '脚注', footnoteBackLabel: '本文へ戻る', footnoteLabelProperties: {} },
       smartypants: false,

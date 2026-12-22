@@ -11,6 +11,7 @@ A Japanese blog built with Astro 7, React and Tailwind CSS 4, deployed to GitHub
 - `static/` — images and other files served as they are
 - `astro.config.mjs` — site configuration
 - `plugins/markdown.mjs` — admonitions, code block meta, links between posts
+- `plugins/vuepress.mjs` — VuePress syntax in `.md` posts, converted at build time so older posts stay as written; their `author` and `tag` keys are accepted too
 - `plugins/site-outputs.mjs` — after the build: link check, feeds, sitemap, redirects for the former VuePress URLs, search index
 
 ## Commands
