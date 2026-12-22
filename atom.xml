@@ -2,8 +2,8 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja-JP">
   <id>https://virtual-ict-lab.github.io/</id>
   <title>Virtual ICT Lab</title>
-  <subtitle>ICTの学びと実践を共有するブログ</subtitle>
-  <updated>2026-10-19T08:29:17.968Z</updated>
+  <subtitle>バーチャルICTラボ（vICT）は，ICTの学びと実践を共有するブログです</subtitle>
+  <updated>2026-12-22T01:04:13.757Z</updated>
   <generator>@vuepress/plugin-feed</generator>
   <link rel="self" href="https://virtual-ict-lab.github.io/atom.xml"/>
   <link rel="alternate" href="https://virtual-ict-lab.github.io/"/>

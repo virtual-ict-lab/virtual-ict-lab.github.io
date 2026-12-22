@@ -4,10 +4,10 @@
     <atom:link href="https://virtual-ict-lab.github.io/rss.xml" rel="self" type="application/rss+xml"/>
     <title>Virtual ICT Lab</title>
     <link>https://virtual-ict-lab.github.io/</link>
-    <description>ICTの学びと実践を共有するブログ</description>
+    <description>バーチャルICTラボ（vICT）は，ICTの学びと実践を共有するブログです</description>
     <language>ja-JP</language>
-    <pubDate>Mon, 19 Oct 2026 08:29:17 GMT</pubDate>
-    <lastBuildDate>Mon, 19 Oct 2026 08:29:17 GMT</lastBuildDate>
+    <pubDate>Tue, 22 Dec 2026 01:04:13 GMT</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 01:04:13 GMT</lastBuildDate>
     <generator>@vuepress/plugin-feed</generator>
     <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
     <category>雑談</category>
@@ -17,7 +17,7 @@
       <link>https://virtual-ict-lab.github.io/posts/boson/20261014-library.html</link>
       <guid>https://virtual-ict-lab.github.io/posts/boson/20261014-library.html</guid>
       <source url="https://virtual-ict-lab.github.io/rss.xml">図書館利用のすゝめ</source>
-      <description>図書館利用のすゝめ 無料で本 欲しい本があればリクエストを出せば1ヶ月程度で購入して貸し出してくれます。 6000円くらいする技術書も余裕で買ってくれるので、利用しない手はないです。 リクエストは図書館に行けば出せます。 オタク向け多すぎ 技術オタク、数学オタク、そこら辺の人間が欲しがる本は大抵あります。 「ゼロから作るDeep Learning」(ゼ...</description>
+      <description>無料で本 欲しい本があればリクエストを出せば1ヶ月程度で購入して貸し出してくれます。 6000円くらいする技術書も余裕で買ってくれるので、利用しない手はないです。 リクエストは図書館に行けば出せます。 オタク向け多すぎ 技術オタク、数学オ…</description>
       <category>雑談</category>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
       <content:encoded><![CDATA[
@@ -47,7 +47,7 @@
       <link>https://virtual-ict-lab.github.io/posts/boson/20261014-tsetlin-machine.html</link>
       <guid>https://virtual-ict-lab.github.io/posts/boson/20261014-tsetlin-machine.html</guid>
       <source url="https://virtual-ict-lab.github.io/rss.xml">超絶変態機械学習アルゴリズム、Tsetlin Machine (ツェトリンマシン)</source>
-      <description>超絶変態機械学習アルゴリズム、Tsetlin Machine (ツェトリンマシン) 関連情報 この記事は執筆中です．今後随時更新されます． Hello Machine Learning ! 機械学習の勉強を初めると、勾配降下法や尤度関数のように確率や統計、微積分の元で作られたアルゴリズムを習うことになります。 もちろん、そういった現代の機械学習(特に深...</description>
+      <description>この記事は執筆中です．今後随時更新されます． Hello Machine Learning ! 機械学習の勉強を初めると、勾配降下法や尤度関数のように確率や統計、微積分の元で作られたアルゴリズムを習うことになります。 もちろん、そういった…</description>
       <category>Tech</category>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
       <content:encoded><![CDATA[
@@ -215,7 +215,7 @@
       <link>https://virtual-ict-lab.github.io/posts/mothue/20261013-init-vuepress.html</link>
       <guid>https://virtual-ict-lab.github.io/posts/mothue/20261013-init-vuepress.html</guid>
       <source url="https://virtual-ict-lab.github.io/rss.xml">VuePress 自分流爆速構築ガイド(2026年版)</source>
-      <description>VuePress 自分流爆速構築ガイド(2026年版) 関連情報 この記事は執筆中です．今後随時更新されます． VuePressを構築してGitHub Pagesにデプロイしたので，手順をまとめておきます．VuePressを建てたい方の参考になると幸いです． 環境 node v26.10.0 npm 11.19.1 導入する npmで構築する場合です．...</description>
+      <description>VuePressを構築して公開するまでの手順を爆速公開！</description>
       <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
       <content:encoded><![CDATA[
 <div class="hint-container info">
@@ -294,7 +294,7 @@
       <link>https://virtual-ict-lab.github.io/posts/markdown-guide.html</link>
       <guid>https://virtual-ict-lab.github.io/posts/markdown-guide.html</guid>
       <source url="https://virtual-ict-lab.github.io/rss.xml">Markdown装飾一覧</source>
-      <description>Markdown装飾一覧 これは，記事を書く際に使えるmarkdown装飾一覧です． 目次 プロフィールカード 画像・自己紹介・リンクを省略する場合： 基本の Markdown 太字、斜体、、インラインコード 箇条書き ネスト 番号付きリスト 番号付きリスト 引用 脚注 本文に補足[1]や出典[2]を付けられます．同じ脚注をもう一度参照することもできま...</description>
+      <description>これは，記事を書く際に使えるmarkdown装飾一覧です． 目次 プロフィールカード 画像・自己紹介・リンクを省略する場合： 基本の Markdown 太字、斜体、取り消し線、インラインコード 箇条書き ネスト 番号付きリスト 番号付きリ…</description>
       <pubDate>Tue, 13 Oct 2026 00:00:00 GMT</pubDate>
       <content:encoded><![CDATA[<!--
 tag:
@@ -344,7 +344,7 @@ tag:
       <link>https://virtual-ict-lab.github.io/posts/template.html</link>
       <guid>https://virtual-ict-lab.github.io/posts/template.html</guid>
       <source url="https://virtual-ict-lab.github.io/rss.xml">すぐ使える記事テンプレート</source>
-      <description>すぐ使える記事テンプレート これは，コピペですぐ使える記事テンプレートです．好きな項目は追加したり，不要な項目は削除したりして，自由にお使いください． なお，VuePressに対応してる構文のガイドは，にあります．そちらもご覧ください． 環境 node v26.10.0 本文 あのイーハトーヴォのすきとおった風、夏でも底に冷たさをもつ青いそら、うつくし...</description>
+      <description>コピペしてすぐ使えるテンプレートです．ご自由に！</description>
       <pubDate>Wed, 14 Oct 2026 00:00:00 GMT</pubDate>
       <content:encoded><![CDATA[
 <!-- 最終更新日時と読了目安。好きな場所へ移動・削除できます -->
