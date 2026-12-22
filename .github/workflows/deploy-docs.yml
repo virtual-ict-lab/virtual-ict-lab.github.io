@@ -26,11 +26,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ^22.23.4
-
       # The version comes from `packageManager` in package.json
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2

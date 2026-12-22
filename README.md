@@ -2,7 +2,7 @@
 
 ## Development
 
-Use Node.js 22 (22.23.4 or newer) and Bun 1.5.0. Bun installs the packages; Node.js runs the build. Run commands from the project root.
+Use Node.js 22 (22.23.4 or newer) and Bun 1.5.0. Bun installs the packages and runs the build; Node.js runs the dev and preview servers. Run commands from the project root.
 
 ```bash
 bun install

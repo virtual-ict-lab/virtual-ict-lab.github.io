@@ -5,7 +5,7 @@
   "license": "MIT",
   "scripts": {
     "start": "astro dev",
-    "build": "astro build",
+    "build": "bunx --bun astro build",
     "serve": "astro preview"
   },
   "dependencies": {
