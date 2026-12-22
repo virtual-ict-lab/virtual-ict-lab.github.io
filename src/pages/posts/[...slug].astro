@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content'
-import AuthorProfile from '../../components/AuthorProfile.jsx'
 import PostMeta from '../../components/PostMeta.astro'
 import TabItem from '../../components/TabItem.astro'
 import Tabs from '../../components/Tabs.astro'
@@ -35,7 +34,7 @@ const meta = {
     <h1 class="text-[2rem] leading-tight font-bold">{post.title}</h1>
     <div data-pagefind-ignore><PostMeta post={post} /></div>
     <post-body class="prose dark:prose-invert mt-8 block max-w-none">
-      <Content components={{ AuthorProfile, Tabs, TabItem }} />
+      <Content components={{ Tabs, TabItem }} />
     </post-body>
     <script type="application/json" id="post-meta" set:html={JSON.stringify(meta).replace(/</g, '\\u003c')} />
   </article>
