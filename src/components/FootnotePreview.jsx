@@ -1,4 +1,3 @@
-import { useLocation } from '@docusaurus/router'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 const BACKREF = 'a[data-footnote-backref]'
@@ -11,7 +10,6 @@ export default function FootnotePreview() {
   const panel = useRef(null)
   const anchor = useRef(null)
   const closeTimer = useRef()
-  const { pathname } = useLocation()
 
   const hide = useCallback(() => {
     clearTimeout(closeTimer.current)
@@ -37,8 +35,6 @@ export default function FootnotePreview() {
   // Placed before painting, once the panel's height is known
   useLayoutEffect(place, [preview, place])
 
-  useEffect(hide, [pathname, hide])
-
   useEffect(() => {
     const show = (next) => {
       clearTimeout(closeTimer.current)
@@ -47,7 +43,7 @@ export default function FootnotePreview() {
       const source = target?.closest('p, li, blockquote, h1, h2, h3, h4, h5, h6')
       if (!source) return
       const content = source.cloneNode(true)
-      content.querySelectorAll('[data-footnote-ref], .hash-link').forEach((node) => node.remove())
+      content.querySelectorAll('[data-footnote-ref], .heading-anchor').forEach((node) => node.remove())
       const text = content.textContent.replace(/\s+/g, ' ').trim()
       if (!text) return
 

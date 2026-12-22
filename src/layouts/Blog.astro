@@ -1,0 +1,27 @@
+---
+import { getPosts, groupByYear } from '../lib/posts'
+import Base from './Base.astro'
+
+interface Props {
+  title: string
+  description?: string
+  noindex?: boolean
+}
+const years = groupByYear(await getPosts())
+const current = Astro.url.pathname.replace(/\.html$/, '')
+---
+<Base {...Astro.props}>
+  <div class="mx-auto flex max-w-7xl gap-8 px-4 py-8">
+    <aside class="sticky top-22 max-h-[calc(100vh-7rem)] w-56 shrink-0 self-start overflow-y-auto text-sm max-lg:hidden">
+      <p class="mb-4 text-base font-bold">すべての記事</p>
+      {years.map(([year, posts]) => (
+        <p class="mt-4 mb-2 font-bold">{year}</p>
+        <ul class="space-y-3">
+          {posts.map((post) => <li><a href={post.url} class:list={['hover:text-primary', encodeURI(post.url) === current && 'text-primary']}>{post.title}</a></li>)}
+        </ul>
+      ))}
+    </aside>
+    <main class="min-w-0 flex-1"><slot /></main>
+    <slot name="toc" />
+  </div>
+</Base>

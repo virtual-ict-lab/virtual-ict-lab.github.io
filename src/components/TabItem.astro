@@ -1,0 +1,4 @@
+---
+const { value, label } = Astro.props
+---
+<div class="tab-item" role="tabpanel" data-value={value} data-label={label ?? value}><slot /></div>

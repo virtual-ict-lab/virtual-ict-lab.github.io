@@ -1,0 +1,14 @@
+---
+import PostList from '../../../components/PostList.astro'
+import Blog from '../../../layouts/Blog.astro'
+import { getPosts, groupByTag } from '../../../lib/posts'
+
+export async function getStaticPaths() {
+  return groupByTag(await getPosts()).map((tag) => ({ params: { tag: tag.slug }, props: tag }))
+}
+const { name, posts } = Astro.props
+---
+<Blog title={`タグ「${name}」の記事`}>
+  <h1 class="mb-8 text-[2rem] font-bold">タグ「{name}」の記事（{posts.length}件）</h1>
+  <PostList posts={posts} />
+</Blog>

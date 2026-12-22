@@ -1,0 +1,13 @@
+---
+import Blog from '../../layouts/Blog.astro'
+import { formatDate, getPosts, groupByYear } from '../../lib/posts'
+---
+<Blog title="タイムライン">
+  <h1 class="text-[2rem] font-bold">タイムライン</h1>
+  {groupByYear(await getPosts()).map(([year, posts]) => (
+    <h2 class="mt-8 mb-3 text-2xl font-bold">{year}</h2>
+    <ul class="space-y-3">
+      {posts.map((post) => <li><a class="hover:text-primary" href={post.url}>{formatDate(post.date)} - {post.title}</a></li>)}
+    </ul>
+  ))}
+</Blog>
