@@ -31,16 +31,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+
+      # The version comes from `packageManager` in package.json
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install Deps
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       - name: Build Docs
         env:
           NODE_OPTIONS: --max_old_space_size=8192
         run: |-
-          npm run build
+          bun run build
           > build/.nojekyll
 
       - name: Deploy Docs
