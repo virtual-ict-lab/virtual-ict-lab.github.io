@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro'
+
+const webSite = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Virtual ICT Lab',
+  alternateName: ['バーチャルICTラボ', 'vICT'],
+  url: 'https://virtual-ict-lab.github.io/',
+}
+const secondary = 'rounded-md bg-neutral-200 px-4 py-2 font-bold dark:bg-neutral-700'
+---
+<Base title="バーチャルICTラボ (vICT)" description="バーチャルICTラボ（vICT）は，ICTの学びと実践を共有するブログです">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(webSite)} />
+  <main class="mx-auto px-4 py-12 text-center">
+    <img class="mx-auto" src="/icons/icon-512.png" alt="" width="192" height="192" />
+    <h1 class="my-4 text-3xl font-bold">vICT (Virtual ICT Lab)</h1>
+    <p>バーチャルICTラボ</p>
+    <div class="mt-4 flex flex-wrap justify-center gap-3">
+      <a class="rounded-md bg-primary px-4 py-2 font-bold text-white dark:text-neutral-900" href="/posts">記事を読む</a>
+      <a class={secondary} href="/about">このサイトについて</a>
+      <a class={secondary} href="/contribute-guide">記事を書く</a>
+    </div>
+  </main>
+</Base>

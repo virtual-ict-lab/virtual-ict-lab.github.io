@@ -1,4 +1,7 @@
 ---
+layout: ../layouts/Page.astro
+title: このサイトについて
+description: バーチャルICTラボ（vICT）の紹介と免責事項
 ---
 
 # このサイトについて

@@ -1,0 +1,310 @@
+@import 'tailwindcss' source(none);
+@source '../';
+@plugin '@tailwindcss/typography';
+
+/* data-theme is set by script; without it, follow the system */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+}
+
+:root {
+  --primary: #8839ef;
+}
+:root {
+  @variant dark {
+    --primary: #cba6f7;
+    color-scheme: dark;
+  }
+}
+
+/* Not in a layer: these override the typography plugin */
+.prose {
+  --tw-prose-links: var(--primary);
+  --tw-prose-invert-links: var(--primary);
+  overflow-wrap: anywhere;
+}
+/* 日本語の長い見出しに合わせて控えめにする */
+.prose h1 {
+  font-size: 2rem;
+}
+.prose h2 {
+  font-size: 1.5rem;
+}
+.prose h3 {
+  font-size: 1.25rem;
+}
+.prose :is(h1, h2, h3, h4) {
+  scroll-margin-top: 4.5rem;
+}
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after,
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+.prose :not(pre) > code {
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  padding: 0.1rem 0.3rem;
+}
+
+.heading-anchor {
+  margin-left: 0.4rem;
+  text-decoration: none;
+  opacity: 0;
+}
+:hover > .heading-anchor,
+.heading-anchor:focus {
+  opacity: 1;
+}
+
+.admonition {
+  --accent: #54c7ec;
+  margin-block: 1.25rem;
+  border-left: 5px solid var(--accent);
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0.75rem 1rem;
+}
+.admonition > * {
+  margin-block: 0.25rem;
+}
+.admonition > .admonition-title {
+  font-weight: 700;
+}
+.admonition-tip {
+  --accent: #00a400;
+}
+.admonition-warning {
+  --accent: #e6a700;
+}
+.admonition-danger {
+  --accent: #e13238;
+}
+
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.tab-list > button {
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+.tab-list > [aria-selected='true'] {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.code-block {
+  position: relative;
+  margin-block: 1.25rem;
+  overflow: hidden;
+  border-radius: 0.4rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.code-title {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+.astro-code {
+  overflow-x: auto;
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+.prose .astro-code {
+  margin: 0;
+  border-radius: 0;
+}
+.astro-code,
+.astro-code span {
+  @variant dark {
+    color: var(--shiki-dark) !important;
+  }
+}
+.astro-code {
+  @variant dark {
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+.astro-code .highlighted {
+  display: inline-block;
+  width: 100%;
+  background: rgb(128 128 128 / 0.2);
+}
+.line-numbers code {
+  counter-reset: line;
+}
+.line-numbers .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.5rem;
+  margin-right: 1rem;
+  text-align: right;
+  opacity: 0.5;
+}
+.code-copy {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  border: 1px solid rgb(128 128 128 / 0.5);
+  background: white;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  opacity: 0;
+}
+.code-copy {
+  @variant dark {
+    background: #282a36;
+  }
+}
+.code-block:hover .code-copy,
+.code-copy:focus {
+  opacity: 1;
+}
+
+.mermaid-diagram {
+  overflow-x: auto;
+  margin-block: 1.25rem;
+}
+
+.footnote-source-preview {
+  position: fixed;
+  z-index: 30;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 0.4rem;
+  background: white;
+  padding: 0.875rem 1rem;
+  box-shadow: 0 5px 15px rgb(0 0 0 / 0.2);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.footnote-source-preview {
+  @variant dark {
+    background: #262626;
+  }
+}
+.footnote-source-preview p {
+  margin: 0.5rem 0;
+}
+.footnote-source-preview a {
+  color: var(--primary);
+}
+
+/* 折りたたみは本文と見分けられるように枠で囲む */
+.prose details {
+  margin-block: 1.25rem;
+  border: 1px solid #4cb3d4;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, #54c7ec 12%, transparent);
+  padding: 0.875rem 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+.prose summary {
+  cursor: pointer;
+}
+.prose summary::marker {
+  color: #4cb3d4;
+}
+.prose details[open] > summary {
+  margin-bottom: 0.875rem;
+  border-bottom: 1px solid #4cb3d4;
+  padding-bottom: 0.875rem;
+}
+.prose details > :last-child {
+  margin-bottom: 0;
+}
+
+/* Without JavaScript: what the scripts would have shown */
+@media (scripting: none) {
+  .tab-item::before {
+    content: attr(data-label);
+    display: block;
+    margin-top: 1rem;
+    border-bottom: 3px solid var(--primary);
+    font-weight: 700;
+  }
+  pre.astro-code[data-title]::before {
+    content: attr(data-title);
+    display: block;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* All motion is here, so reducing motion in the system settings turns it off.
+   Short, OutQuint, and nothing moves on first display. */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+    interpolate-size: allow-keywords;
+  }
+
+  /* Fade between pages (turned on in Base.astro); browsers without support just switch */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.25s;
+    animation-timing-function: var(--out-quint);
+  }
+  body > header {
+    view-transition-name: site-header;
+  }
+
+  a,
+  button,
+  .card,
+  .heading-anchor,
+  .code-copy {
+    transition-property: color, background-color, border-color, box-shadow, opacity, translate;
+    transition-duration: 0.2s;
+    transition-timing-function: var(--out-quint);
+  }
+  .card:hover {
+    translate: 0 -2px;
+  }
+
+  /* Things that pop up */
+  dialog[open],
+  header details[open] > ul,
+  .footnote-source-preview {
+    transition:
+      opacity 0.2s var(--out-quint),
+      translate 0.2s var(--out-quint);
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  .prose details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.3s var(--out-quint),
+      content-visibility 0.3s allow-discrete;
+  }
+  .prose details[open]::details-content {
+    block-size: auto;
+  }
+}

@@ -1,0 +1,36 @@
+---
+import { formatDate, type Post } from '../lib/posts'
+
+interface Props {
+  post: Post
+  // The author whose page this is: naming them again alone says nothing
+  pageAuthor?: string
+}
+const { post, pageAuthor } = Astro.props
+const showAuthors = post.authors.length > 1 || post.authors[0].id !== pageAuthor
+---
+<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+  {showAuthors && (
+    <div class="flex items-center gap-2">
+      {/* Overlapped like GitHub's co-authors */}
+      <span class="flex -space-x-2" aria-hidden="true">
+        {post.authors.map((author) => author.image_url ? (
+          <img class="size-7 rounded-full bg-white ring-2 ring-white dark:bg-neutral-900 dark:ring-neutral-900" src={author.image_url} alt="" />
+        ) : (
+          <span class="flex size-7 items-center justify-center rounded-full bg-neutral-200 text-xs font-bold uppercase ring-2 ring-white dark:bg-neutral-700 dark:ring-neutral-900">{author.name[0]}</span>
+        ))}
+      </span>
+      <ul class="flex flex-wrap font-bold">
+        {post.authors.map((author, i) => (
+          <li>
+            {i > 0 && <span class="mx-1 font-normal text-neutral-500">と</span>}
+            <a class="text-primary" href={`/posts/authors/${author.id}`}>{author.name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+  <p class="text-neutral-500 dark:text-neutral-400">
+    <time datetime={post.date.toISOString()}>{formatDate(post.date)}</time> · 約{post.minutes}分
+  </p>
+</div>

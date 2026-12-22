@@ -1,0 +1,88 @@
+---
+import 'katex/dist/katex.min.css'
+import '../styles/global.css'
+import FootnotePreview from '../components/FootnotePreview.jsx'
+import Search from '../components/Search.jsx'
+import ThemeToggle from '../components/ThemeToggle.jsx'
+
+interface Props {
+  title: string
+  description?: string
+  noindex?: boolean
+}
+const { title, description = 'Virtual ICT Labの記事一覧', noindex } = Astro.props
+const path = Astro.url.pathname.replace(/(\/index)?(\.html)?$/, '') || '/'
+const canonical = new URL(path, Astro.site)
+const fullTitle = `${title} | Virtual ICT Lab`
+const nav = [
+  ['/posts', '記事'],
+  ['/posts/tags', 'タグ'],
+  ['/posts/authors', '執筆者'],
+  ['/posts/archive', 'タイムライン'],
+]
+// The most specific entry that contains this page
+const current = [...nav, ['/about']].map(([url]) => url).filter((url) => path === url || path.startsWith(`${url}/`)).at(-1)
+const link = (url: string) => ['hover:text-primary', url === current && 'text-primary']
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/icons/icon-512.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Virtual ICT Lab" href="/posts/rss.xml" />
+    <link rel="alternate" type="application/atom+xml" title="Virtual ICT Lab" href="/posts/atom.xml" />
+    <link rel="alternate" type="application/feed+json" title="Virtual ICT Lab" href="/posts/feed.json" />
+    <script is:inline>
+      // Before painting, so a dark page does not flash white
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+    <style is:inline>
+      /* Inline: the opt-in is sometimes missed while it is only in the stylesheet */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">
+    <header class="sticky top-0 z-20 border-b border-neutral-200 bg-white shadow-sm dark:border-neutral-700 dark:bg-neutral-800">
+      <nav class="flex h-14 items-center gap-4 px-4">
+        <a href="/" class="flex shrink-0 items-center gap-2 font-bold">
+          <img src="/icons/icon.svg" alt="" width="32" height="32" />
+          <span class="max-sm:sr-only">Virtual ICT Lab</span>
+        </a>
+        <ul class="flex gap-4 text-sm max-md:hidden">
+          {nav.map(([url, label]) => <li><a href={url} class:list={link(url)}>{label}</a></li>)}
+        </ul>
+        <div class="ml-auto flex items-center gap-3 text-sm">
+          <a href="/about" class:list={['max-md:hidden', ...link('/about')]}>このサイトについて</a>
+          <ThemeToggle client:load />
+          <Search client:load />
+          <details class="relative md:hidden">
+            <summary class="cursor-pointer list-none text-xl" aria-label="メニュー">☰</summary>
+            <ul class="absolute right-0 mt-3 w-48 space-y-3 rounded-lg border border-neutral-200 bg-white p-4 shadow-lg dark:border-neutral-700 dark:bg-neutral-800">
+              {[...nav, ['/about', 'このサイトについて']].map(([url, label]) => <li><a href={url} class:list={link(url)}>{label}</a></li>)}
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </header>
+    <div class="flex-1"><slot /></div>
+    <footer class="bg-neutral-100 p-8 text-center text-sm dark:bg-neutral-800">©︎ 2026 vICT (Virtual ICT Lab), All rights reserved.</footer>
+    <FootnotePreview client:idle />
+    <script>
+      import '../scripts/content.ts'
+    </script>
+  </body>
+</html>
