@@ -6,7 +6,7 @@ A Japanese blog built with Docusaurus 3 (classic preset, blog only) and deployed
 
 - `blog/` — articles; `.md` is plain Markdown, `.mdx` may use React. Authors are in `blog/authors.yml`
 - `src/pages/` — home, about, contribution guide
-- `src/components/`, `src/theme/MDXComponents.js` — components usable in `.mdx`
+- `src/components/`, `src/theme/` — components usable in `.mdx` (`MDXComponents.js`) and the footnote preview mounted on every page (`Root.js`)
 - `static/` — images and other files served as they are
 - `docusaurus.config.mjs` — site configuration
 - `plugins/legacy-urls.mjs` — redirects and feed copies for the URLs of the former VuePress site, and `noindex` for the template
