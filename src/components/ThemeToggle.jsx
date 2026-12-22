@@ -6,7 +6,7 @@ export default function ThemeToggle() {
     localStorage.setItem('theme', theme)
   }
   return (
-    <button type="button" className="cursor-pointer text-lg" onClick={toggle} aria-label="ライトモードとダークモードを切り替える">
+    <button type="button" className="cursor-pointer text-lg noscript:hidden" onClick={toggle} aria-label="ライトモードとダークモードを切り替える">
       ◐
     </button>
   )

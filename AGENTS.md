@@ -19,6 +19,7 @@ Bun 1.5.0 installs and Node.js 22 (22.23.4 or newer) runs, as in CI: `bun instal
 
 ## Rules
 
+- Pages must read without JavaScript, and motion goes inside the `prefers-reduced-motion: no-preference` block of `src/styles/global.css`
 - Keep post URLs stable (`build.format: 'file'`, `posts/<path under blog>`)
 - Every post needs `date`, `authors` and a truncate marker
 - `static/service-worker.js` removes the old VuePress service worker from visitors' browsers; keep it for now

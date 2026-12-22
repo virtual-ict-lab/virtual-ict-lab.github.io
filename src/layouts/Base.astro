@@ -25,7 +25,7 @@ const current = [...nav, ['/about']].map(([url]) => url).filter((url) => path ==
 const link = (url: string) => ['hover:text-primary', url === current && 'text-primary']
 ---
 <!doctype html>
-<html lang="ja" data-theme="light">
+<html lang="ja">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,6 +47,12 @@ const link = (url: string) => ['hover:text-primary', url === current && 'text-pr
       document.documentElement.dataset.theme =
         localStorage.getItem('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
     </script>
+    <style is:inline>
+      /* Inline: the opt-in is sometimes missed while it is only in the stylesheet */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100">
