@@ -17,7 +17,12 @@ export default {
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'warn',
   // `.md` is plain Markdown, `.mdx` can use React components
-  markdown: { format: 'detect', mermaid: true, hooks: { onBrokenMarkdownLinks: 'throw' } },
+  markdown: {
+    format: 'detect',
+    mermaid: true,
+    hooks: { onBrokenMarkdownLinks: 'throw' },
+    remarkRehypeOptions: { footnoteLabel: '脚注', footnoteBackLabel: '本文へ戻る' },
+  },
 
   presets: [
     [
