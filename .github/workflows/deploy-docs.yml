@@ -11,42 +11,67 @@ on:
       - main
   workflow_dispatch:
 
+# Only the deploy job can write: dependencies run in the build job
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  deploy-gh-pages:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          # The last-updated times come from the history
           fetch-depth: 0
-          # if your docs needs submodules, uncomment the following line
-          # submodules: true
-
-
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+
+      # The version comes from `packageManager` in package.json
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install Deps
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       - name: Build Docs
         env:
           NODE_OPTIONS: --max_old_space_size=8192
         run: |-
-          npm run docs:build
-          > docs/.vuepress/dist/.nojekyll
+          bun run build
+          > build/.nojekyll
+
+      - name: Upload Site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build
+          # for .nojekyll
+          include-hidden-files: true
+
+  deploy-gh-pages:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: build
 
       - name: Deploy Docs
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           # This is the branch where the docs are deployed to
           branch: gh-pages
-          folder: docs/.vuepress/dist
+          folder: build
