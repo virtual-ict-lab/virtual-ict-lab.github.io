@@ -15,9 +15,8 @@ Edit Markdown files in `blog/` and `src/pages/` and preview changes at the URL s
 
 ## Check before pushing
 
-Run the install and build checks as CI does:
+Install, build and test, the same as CI does:
 
 ```bash
-bun install --frozen-lockfile
-bun run build
+bun run check
 ```

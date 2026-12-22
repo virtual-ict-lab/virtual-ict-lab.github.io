@@ -15,7 +15,7 @@ A Japanese blog built with Astro 7, React and Tailwind CSS 4, deployed to GitHub
 
 ## Commands
 
-Bun 1.5.0 installs and runs everything, as in CI; Node.js and npm are not needed: `bun install --frozen-lockfile`, `bun run start`, `bun run build`, `bun run serve`. Commit `bun.lock` with dependency changes. There are no tests; the build is the check, and fails on broken links. Search only works on a built site.
+Bun 1.5.0 installs and runs everything, as in CI; Node.js and npm are not needed: `bun install --frozen-lockfile`, `bun run start`, `bun run build`, `bun run serve`. Commit `bun.lock` with dependency changes. `bun run check` installs, builds and tests, as CI does; run it before pushing. The build fails on broken links; the tests in `tests/` read the built site. Search only works on a built site.
 
 ## Rules
 
