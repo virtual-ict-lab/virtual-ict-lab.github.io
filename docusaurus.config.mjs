@@ -2,9 +2,8 @@ import { themes } from 'prism-react-renderer'
 import rehypeKatex from 'rehype-katex'
 import remarkMath from 'remark-math'
 import legacyUrls from './plugins/legacy-urls.mjs'
-import linkCard from './plugins/link-card.mjs'
 
-const markdownPlugins = { remarkPlugins: [remarkMath, linkCard], rehypePlugins: [rehypeKatex] }
+const markdownPlugins = { remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }
 
 export default {
   title: 'Virtual ICT Lab',

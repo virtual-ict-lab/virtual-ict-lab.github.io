@@ -10,7 +10,6 @@ A Japanese blog built with Docusaurus 3 (classic preset, blog only) and deployed
 - `static/` — images and other files served as they are
 - `docusaurus.config.mjs` — site configuration
 - `plugins/legacy-urls.mjs` — redirects and feed copies for the URLs of the former VuePress site, and `noindex` for the template
-- `plugins/link-card.mjs` — a line that is only a URL becomes a preview card, fetched at build time
 
 ## Commands
 
