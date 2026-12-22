@@ -1,0 +1,13 @@
+mothue:
+  page: true
+  name: mothue
+  image_url: /mothue/avatar.png
+  url: https://github.com/mothue
+boson:
+  page: true
+  name: boson
+vict:
+  page: true
+  name: Virtual ICT Lab
+  image_url: /icons/icon-192.png
+  url: https://github.com/virtual-ict-lab
