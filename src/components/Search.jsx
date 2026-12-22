@@ -47,7 +47,7 @@ export default function Search() {
     <>
       <button
         type="button"
-        className="cursor-pointer rounded-full bg-neutral-100 px-3 py-1 text-neutral-500 dark:bg-neutral-700 dark:text-neutral-300"
+        className="noscript:hidden cursor-pointer rounded-full bg-neutral-100 px-3 py-1 text-neutral-500 dark:bg-neutral-700 dark:text-neutral-300"
         onClick={() => dialog.current.showModal()}
       >
         検索 <kbd className="ml-2 text-xs max-sm:hidden">⌘K</kbd>

@@ -7,7 +7,7 @@ const { posts, pageAuthor } = Astro.props as { posts: Post[]; pageAuthor?: strin
 ---
 <div class="space-y-6">
   {posts.map((post) => (
-    <article class="rounded-lg border border-neutral-200 p-5 shadow-sm dark:border-neutral-700">
+    <article class="card rounded-lg border border-neutral-200 p-5 shadow-sm hover:border-primary/50 hover:shadow-md dark:border-neutral-700 dark:hover:border-primary/50">
       <h2 class="text-2xl font-bold"><a class="hover:text-primary" href={post.url}>{post.title}</a></h2>
       <PostMeta post={post} pageAuthor={pageAuthor} />
       <p class="mt-3 leading-7">{post.excerpt}</p>
