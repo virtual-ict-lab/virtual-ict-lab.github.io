@@ -1,5 +1,6 @@
 <script setup>
 import { IconCalendar, IconClock, IconTags, IconUser } from '@tabler/icons-vue'
+import { RouteLink } from 'vuepress/client'
 
 defineProps({
   /** Article items */
@@ -23,10 +24,13 @@ defineProps({
       @click="$router.push(path)"
     >
       <header class="title">
-        {{
-          (isTimeline ? `${new Date(info.date).toLocaleDateString('ja-JP')}: ` : '') +
-          info.title
-        }}
+        <!-- A real link, so that crawlers and keyboards can reach the article -->
+        <RouteLink class="title-link" :to="path" @click.stop>
+          {{
+            (isTimeline ? `${new Date(info.date).toLocaleDateString('ja-JP')}: ` : '') +
+            info.title
+          }}
+        </RouteLink>
       </header>
 
       <hr />
@@ -130,6 +134,12 @@ defineProps({
 
     &:hover::after {
       visibility: visible;
+    }
+
+    .title-link {
+      color: inherit;
+      font-weight: inherit;
+      text-decoration: none;
     }
   }
 

@@ -1,6 +1,6 @@
 ---
 home: true
-title: ようこそ
+title: vICT
 heroText: vICT (Virtual ICT Lab)
 tagline:   
 heroImage: icons/icon-512.png

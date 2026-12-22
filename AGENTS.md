@@ -54,7 +54,7 @@ The navbar links to `/article/`, `/tag/`, and `/timeline/`; these are generated 
 
 ## Plugins and color themes
 
-`config.js` enables SlimSearch, Shiki, Markdown Ext (footnotes), Markdown Chart, Markdown Math (KaTeX), Markdown Enhance (code demos), Reading Time, PhotoSwipe, Feed, PWA, and Redirect as standalone plugins. Copy Code, Markdown Hint (`hint`), Markdown Tab (`tab`), NProgress, Sitemap, SEO, and Git are configured through `defaultTheme({ themePlugins })`; do not register them a second time. PrismJS is disabled to avoid competing with Shiki, and Medium Zoom is disabled in favor of PhotoSwipe. SEO, Sitemap, and Feed use the published hostname `https://virtual-ict-lab.github.io/`.
+`config.js` enables SlimSearch, Shiki, Markdown Ext (footnotes), Markdown Chart, Markdown Math (KaTeX), Markdown Enhance (code demos), Reading Time, PhotoSwipe, Feed, PWA, and Redirect as standalone plugins. Copy Code, Markdown Hint (`hint`), Markdown Tab (`tab`), NProgress, Sitemap, and Git are configured through `defaultTheme({ themePlugins })`; do not register them a second time. PrismJS is disabled to avoid competing with Shiki, and Medium Zoom is disabled in favor of PhotoSwipe. SEO, Sitemap, and Feed use the published hostname `https://virtual-ict-lab.github.io/`.
 
 Shiki uses `catppuccin-latte` for light mode and `catppuccin-mocha` for dark mode. Its language list is explicit; add languages there when needed. The default theme UI uses matching CSS variable overrides in `docs/.vuepress/styles/index.scss`, loaded automatically by VuePress. Keep both UI palettes and syntax themes aligned.
 
@@ -71,6 +71,10 @@ Vite SSR must keep `@vuepress/search-helper` in `ssr.noExternal`: otherwise Slim
 Mermaid is included in Vite's `optimizeDeps` so its CommonJS dependencies work in development. `client.js` corrects SlimSearch rc.137's development worker URL when it points to `dist/client/worker/dev.js`; the worker actually lives under `dist/worker/`. This workaround applies only in development and only to the affected URL.
 
 PWA icons are source assets under `docs/.vuepress/public/icons/`. The production build generates the manifest and service worker. Feed includes only posts and emits `rss.xml`, `atom.xml`, and `feed.json`. The redirect maps `/posts/article1.html` to `/posts/welcome.html`.
+
+## SEO
+
+`seoPlugin` is registered in `plugins` after `blogPlugin` (the theme's copy is off), so that the generated list and tag pages also get canonical links, Open Graph tags and JSON-LD. Only `posts/` pages are typed as articles. The `local-page-meta` plugin gives a page without `description` its `excerpt` string, or the start of its body. `posts/template.md` is kept out of the index and sitemap there rather than in its frontmatter, which authors copy. Article cards must keep a real `RouteLink`, or crawlers cannot follow them.
 
 ## Frontmatter contracts and subtle behavior
 
