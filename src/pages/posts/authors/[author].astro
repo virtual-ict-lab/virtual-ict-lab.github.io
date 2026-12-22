@@ -10,10 +10,10 @@ export async function getStaticPaths() {
     .filter(({ data }) => data.page)
     .map(({ id, data }) => ({
       params: { author: id },
-      props: { ...data, posts: posts.filter((post) => post.authors.some((author) => author.id === id)) },
+      props: { ...data, id, posts: posts.filter((post) => post.authors.some((author) => author.id === id)) },
     }))
 }
-const { name, url, image_url, posts } = Astro.props
+const { id, name, url, image_url, posts } = Astro.props
 ---
 <Blog title={`${name}の記事`}>
   <div class="mb-8 flex items-center gap-4">
@@ -21,5 +21,5 @@ const { name, url, image_url, posts } = Astro.props
     <h1 class="text-[2rem] font-bold">{name}の記事（{posts.length}件）</h1>
     {url && <a class="text-primary" href={url} target="_blank" rel="noopener noreferrer">GitHub</a>}
   </div>
-  <PostList posts={posts} />
+  <PostList posts={posts} pageAuthor={id} />
 </Blog>
