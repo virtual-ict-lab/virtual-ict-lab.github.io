@@ -1,1 +1,0 @@
-(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[5741],{5741(){}}]);

@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[8365],{8365(a,r,e){e.d(r,{createRadarServices:()=>c.f});var c=e(5552);e(4954)}}]);

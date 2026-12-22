@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[7089],{7089(a,e,r){r.d(e,{createArchitectureServices:()=>c.S});var c=r(5796);r(4954)}}]);

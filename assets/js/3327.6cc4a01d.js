@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[3327],{3327(a,e,r){r.d(e,{createPacketServices:()=>c.$});var c=r(3263);r(4954)}}]);

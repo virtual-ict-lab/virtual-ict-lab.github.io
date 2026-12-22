@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime.QyZh6a2Y.js";var t=e();function n(){return t.jsx(`button`,{type:`button`,className:`cursor-pointer text-lg noscript:hidden`,onClick:()=>{let e=document.documentElement,t=e.dataset.theme===`dark`?`light`:`dark`;e.dataset.theme=t,localStorage.setItem(`theme`,t)},"aria-label":`ライトモードとダークモードを切り替える`,children:`◐`})}export{n as default};

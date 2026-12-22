@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[9590],{9590(a,e,r){r.d(e,{createPieServices:()=>i.f});var i=r(6041);r(4954)}}]);
