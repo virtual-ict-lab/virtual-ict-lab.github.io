@@ -1,8 +1,8 @@
 ---
 date: 2026-10-13
-author: mothue
-excerpt: VuePressを構築して公開するまでの手順を爆速公開！
-tag:
+authors: [mothue]
+description: VuePressを構築して公開するまでの手順を爆速公開！
+tags:
   - Tech
   - VuePress
   - npm
@@ -10,15 +10,15 @@ tag:
 
 # VuePress 自分流爆速構築ガイド(2026年版)
 
-<PageMeta />
 
-::: info
+:::info
 この記事は執筆中です．今後随時更新されます．
 :::
 
 VuePressを構築してGitHub Pagesにデプロイしたので，手順をまとめておきます．VuePressを建てたい方の参考になると幸いです．
 
-[[toc]]
+
+{/* truncate */}
 
 ## 環境
 
@@ -31,7 +31,7 @@ VuePressを構築してGitHub Pagesにデプロイしたので，手順をまと
 
 GitHub Pagesで公開する場合，ここは`your-github-id.github.io`にするといいでしょう．
 
-```bash title="Bash" :no-line-numbers
+```bash title="Bash"
 npm init vuepress my-blog
 ```
 
@@ -53,7 +53,7 @@ npm init vuepress my-blog
 先ほど作ったディレクトリに移動してください．
 ちなみに，もし`vulnerabilities`の警告が出た場合，`npm audit fix --force`をしておきましょう．
 
-```bash title="Bash" :no-line-numbers
+```bash title="Bash"
 cd my-blog
 npm audit fix --force
 ```
@@ -61,12 +61,12 @@ npm audit fix --force
 起動するかのテストをします．何も触っていなければ起動するはずです！
 
 開発用のホットリロード対応なviteサーバーが生えてきます：
-```bash title="Bash" :no-line-numbers
+```bash title="Bash"
 npm run docs:dev
 ```
 
 純粋にビルドが通るだけの確認はこちら：
-```bash title="Bash" :no-line-numbers
+```bash title="Bash"
 npm run docs:build
 ```
 
@@ -98,8 +98,8 @@ GitHub Pagesは神！なので全人類GitHub Pagesでオリジナルのブロ�
   name="mothue"
   avatar="/mothue/avatar.png"
   bio="BunとRustのオタク"
-  :links="[
+  links={[
     { label: 'GitHub', url: 'https://github.com/mothue', icon: 'github' },
     { label: 'X', url: 'https://x.com/m0thue', icon: 'x' },
-  ]"
+  ]}
 />

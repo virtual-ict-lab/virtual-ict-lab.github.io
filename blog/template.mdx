@@ -2,26 +2,23 @@
 # 公開日に変更してください（YYYY-MM-DD・引用符なし）
 date: 2026-10-14
 # 自分のハンドルネームにしてください．全ての記事で共通にすることをお勧めします
-author: Virtual-ICT-Lab
+authors: [vict]
 # 記事一覧に出てくるざっくりとした概要です．
-excerpt: コピペしてすぐ使えるテンプレートです．ご自由に！
+description: コピペしてすぐ使えるテンプレートです．ご自由に！
 # タグを指定すると，タグ別で記事を読むときに便利です．
-tag:
+tags:
   - テンプレート
 ---
 
 # すぐ使える記事テンプレート
 
-<!-- 最終更新日時と読了目安。好きな場所へ移動・削除できます -->
-<PageMeta />
 
 これは，コピペですぐ使える記事テンプレートです．好きな項目は追加したり，不要な項目は削除したりして，自由にお使いください．
 
-なお，VuePressに対応してる構文のガイドは，[markdown-guide.md](./markdown-guide.md)にあります．そちらもご覧ください．
+なお，このサイトで使える構文のガイドは，[markdown-guide.mdx](./markdown-guide.mdx)にあります．そちらもご覧ください．
 
-<!-- 本文の見出しから目次を自動生成します -->
-<!-- 左にもあるのでいらないなら消してもいいかも -->
-[[toc]]
+
+{/* truncate */}
 
 ## 環境
 - node v26.10.0
@@ -36,7 +33,7 @@ tag:
 
 別に段落構成は自分の思うままにしていただいてOKです．
 
-<!--
+{/*
 プロフィール：
 - name：ハンドルネーム
 - avatar：画像のパスです．正方形の画像がおすすめ
@@ -44,16 +41,16 @@ tag:
 - links：リンクボタン。不要なものは削除してください
 
 name以外は省略できます。
-画像は docs/.vuepress/public/your_handle/avatar.png などに置いて，それを指定してください
+画像は static/your_handle/avatar.png などに置いて，それを指定してください
 GitHub・X以外のリンクは icon を省略すると名前付きボタンになります
--->
+*/}
 
 <AuthorProfile
   name="mothue"
   avatar="/mothue/avatar.png"
   bio="BunとRustのオタク"
-  :links="[
+  links={[
     { label: 'GitHub', url: 'https://github.com/mothue', icon: 'github' },
     { label: 'X', url: 'https://x.com/m0thue', icon: 'x' },
-  ]"
+  ]}
 />

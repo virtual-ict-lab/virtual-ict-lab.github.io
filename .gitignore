@@ -1,10 +1,9 @@
 node_modules/
-docs/.vuepress/.cache/
-docs/.vuepress/.temp/
-docs/.vuepress/dist/
+.docusaurus/
+build/
 .DS_Store
 .env
 .env.*
 
 # personal draft
-docs/posts/mothue/draft/*
+blog/mothue/draft/*

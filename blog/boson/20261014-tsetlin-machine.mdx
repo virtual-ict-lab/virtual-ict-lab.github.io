@@ -1,9 +1,7 @@
 ---
 date: 2026-10-14
-author: boson
-category:
-  - Tech
-tag:
+authors: [boson]
+tags:
   - 機械学習
   - Tsetlin Machine
 ---
@@ -12,13 +10,14 @@ tag:
 
 # 超絶変態機械学習アルゴリズム、Tsetlin Machine (ツェトリンマシン)
 
-::: info
+:::info
 この記事は執筆中です．今後随時更新されます．
 :::
 
 
-[[toc]]
 
+
+{/* truncate */}
 
 ## Hello Machine Learning !
 
@@ -68,10 +67,9 @@ tag:
 ## 概要(Abstract)
 
 
-::: tabs
+<Tabs>
+<TabItem value="t0" label={"訳文(日本語 by PLAMO)"}>
 
-
-@tab 訳文(日本語 by PLAMO)
 個々の人工ニューロンは単純であるが、深層ネットワークで相互接続されることで最先端の性能を発揮する。
 
 おそらく、ツェトリン・オートマトンはさらに単純で汎用性の高い学習メカニズムであり、多腕バンディット問題を解くことが可能である。 
@@ -88,7 +86,9 @@ tag:
 
 さらに、命題論理式がいかにして解釈を容易にするかを実証する。結論として、高い精度、解釈可能性、および計算の単純さの組み合わせにより、ツェトリン・マシンは幅広い領域において有望なツールになると考えている。
 
-@tab 原文(英語)
+</TabItem>
+<TabItem value="t1" label={"原文(英語)"}>
+
 Although simple individually, artificial neurons provide state-of-the-art performance when interconnected in deep networks.
 
 Arguably, the Tsetlin Automaton is an even simpler and more versatile learning mechanism, capable of solving the multi-armed bandit problem. 
@@ -105,9 +105,10 @@ This translates to learning without local optima, only global ones. In five benc
 
 We further demonstrate how the propositional formulas facilitate interpretation. 
 
-In conclusion, we believe the combination of high accuracy, interpretability, and computational simplicity makes the Tsetlin Machine a promising tool for a wide range of domains. 
+In conclusion, we believe the combination of high accuracy, interpretability, and computational simplicity makes the Tsetlin Machine a promising tool for a wide range of domains.
 
-:::
+</TabItem>
+</Tabs>
 
 
 ### 用語解説
@@ -189,7 +190,8 @@ SVM、決定木、ランダムフォレストは大きなif文を作る学習ア
 
 Tsetlin Machineの元ネタとしてTsetlin Automatonという学習オートマトンがあります。
 
-::: details オートマトンについて
+<details>
+<summary>オートマトンについて</summary>
 
 オートマトンというのは内部状態を持っていて、状態遷移によって状態が変化する様子をモデル化したものです。
 
@@ -203,7 +205,7 @@ Wikipediaに掲載されていた図が分かりやすかったので、それ�
 
 複雑な概念ではないので(とは言っても奥は深い)、納得できなければ調べてみてください!
 
-:::
+</details>
 
 
 Tsetlin Automatonはとても簡単な構造で、オートマトンと言うからには状態があるのですが、状態には **1つの正の整数** しか持ちません。
@@ -402,8 +404,10 @@ XORの学習とは、2入力からXORと同じ出力を行うものです。
 ["線形分離可能"のイメージをつかむ #機械学習入門 - Qiita](https://qiita.com/forusufia/items/53de18be0e07b258fc76)
 
 
-::: details RustでのXOR実装
-```toml Cargo.toml
+<details>
+<summary>RustでのXOR実装</summary>
+
+```toml title="Cargo.toml"
 [package]
 name = "tsetlin-rs"
 version = "0.1.0"
@@ -413,7 +417,7 @@ edition = "2024"
 rand = "0.10.3"
 ```
 
-```rust main.rs
+```rust title="main.rs"
 
 use rand::rngs::ThreadRng;
 use rand::{Rng, RngExt};
@@ -667,7 +671,7 @@ output[3]: false
 
 labelと同じになっているので学習は成功です!
 
-:::
+</details>
 
 
 ## まとめに
