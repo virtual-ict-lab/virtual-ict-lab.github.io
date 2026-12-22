@@ -189,3 +189,27 @@
 .footnote-source-preview a {
   color: var(--primary);
 }
+
+/* 折りたたみは本文と見分けられるように枠で囲む */
+.prose details {
+  margin-block: 1.25rem;
+  border: 1px solid #4cb3d4;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, #54c7ec 12%, transparent);
+  padding: 0.875rem 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+.prose summary {
+  cursor: pointer;
+}
+.prose summary::marker {
+  color: #4cb3d4;
+}
+.prose details[open] > summary {
+  margin-bottom: 0.875rem;
+  border-bottom: 1px solid #4cb3d4;
+  padding-bottom: 0.875rem;
+}
+.prose details > :last-child {
+  margin-bottom: 0;
+}
