@@ -17,6 +17,9 @@ const plain = (markdown: string) =>
     .replace(/\s+/g, ' ')
     .trim()
 
+// The trailing dots show that the text goes on
+const clip = (text: string) => (text.length > 160 ? `${text.slice(0, 160)}...` : text)
+
 function lastUpdated(file: string) {
   const seconds = execFileSync('git', ['log', '-1', '--format=%ct', '--', file], { encoding: 'utf8' }).trim()
   return seconds ? new Date(Number(seconds) * 1000) : undefined
@@ -46,7 +49,7 @@ async function toPost(entry: CollectionEntry<'blog'>) {
     date: entry.data.date,
     tags: entry.data.tags,
     authors,
-    excerpt: entry.data.description ?? (plain(intro.replace(/^# .+$/m, '')) || plain(rest)).slice(0, 160),
+    excerpt: entry.data.description ?? clip(plain(intro.replace(/^# .+$/m, '')) || plain(rest)),
     minutes: Math.max(1, Math.ceil(words.length / 200)),
     updated: lastUpdated(entry.filePath!),
   }
