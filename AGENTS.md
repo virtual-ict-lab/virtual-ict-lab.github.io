@@ -14,7 +14,7 @@ A Japanese blog built with Docusaurus 3 (classic preset, blog only) and deployed
 
 ## Commands
 
-Node.js 22 and npm 10, as in CI: `npm ci`, `npm start`, `npm run build`, `npm run serve`. There are no tests; the build is the check, and fails on broken links.
+Bun 1.5.0 installs and Node.js 22 runs, as in CI: `bun install --frozen-lockfile`, `bun run start`, `bun run build`, `bun run serve`. Commit `bun.lock` with dependency changes. There are no tests; the build is the check, and fails on broken links.
 
 ## Rules
 

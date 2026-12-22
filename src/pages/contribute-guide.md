@@ -33,8 +33,8 @@ mainブランチには直でPushしないでください！！
 ## push/PR前のテスト
 
 ```bash title="Bash"
-npx --yes --package=node@22 --package=npm@10 -c \
-  'npm ci && NODE_OPTIONS=--max_old_space_size=8192 npm run build'
+bun install --frozen-lockfile
+NODE_OPTIONS=--max_old_space_size=8192 bun run build
 ```
 
 ## 記事を書く際のガイド
