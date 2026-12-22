@@ -122,8 +122,10 @@
 }
 [data-theme='dark'] .astro-code,
 [data-theme='dark'] .astro-code span {
-  background-color: var(--shiki-dark-bg) !important;
   color: var(--shiki-dark) !important;
+}
+[data-theme='dark'] .astro-code {
+  background-color: var(--shiki-dark-bg) !important;
 }
 .astro-code .highlighted {
   display: inline-block;

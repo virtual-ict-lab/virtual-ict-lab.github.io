@@ -1,6 +1,7 @@
 ---
 layout: ../layouts/Page.astro
 title: 記事を書く
+description: Virtual ICT Labに記事を投稿する手順
 ---
 
 # 記事を書く
@@ -57,7 +58,7 @@ tags:
 
 `authors` は `blog/authors.yml` に登録した名前です．初めて書くときは自分を追加してください．
 
-本文の冒頭の後に `<!-- truncate -->`（`.mdx` では `{/* truncate */}`）を置くと，そこまでが記事一覧に出ます．必須です．
+本文の冒頭の後に `<!-- truncate -->`（`.mdx` では `{/* truncate */}`）を置きます．必須です．記事一覧には `description` が出ます．ない場合は，マーカーより前の本文（空ならその後の本文）の冒頭が文字だけで出ます．
 
 最終更新日時はGit履歴，読了目安は本文から自動で表示されます．
 

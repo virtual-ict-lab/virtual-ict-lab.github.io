@@ -46,7 +46,7 @@ async function toPost(entry: CollectionEntry<'blog'>) {
     date: entry.data.date,
     tags: entry.data.tags,
     authors,
-    excerpt: entry.data.description ?? plain(intro.replace(/^# .+$/m, '')).slice(0, 160),
+    excerpt: entry.data.description ?? (plain(intro.replace(/^# .+$/m, '')) || plain(rest)).slice(0, 160),
     minutes: Math.max(1, Math.ceil(words.length / 200)),
     updated: lastUpdated(entry.filePath!),
   }
