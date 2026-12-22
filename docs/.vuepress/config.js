@@ -43,7 +43,7 @@ export default defineUserConfig({
   shouldPrefetch: false,
 
   title: siteName,
-  description: 'ICTの学びと実践を共有するブログ',
+  description: 'バーチャルICTラボ（vICT）は，ICTの学びと実践を共有するブログです',
 
   theme: defaultTheme({
     hostname,
@@ -267,7 +267,7 @@ export default defineUserConfig({
       ogp: (ogp) => ({ 'twitter:card': 'summary', ...ogp }),
       jsonLd: (jsonLd, page) => {
         if (page.frontmatter.home)
-          return { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, alternateName: 'vICT', url: hostname }
+          return { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, alternateName: ['バーチャルICTラボ', 'vICT'], url: hostname }
         if (jsonLd.author?.length === 0) delete jsonLd.author
         return jsonLd
       },
