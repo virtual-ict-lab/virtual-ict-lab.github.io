@@ -21,5 +21,5 @@ Bun 1.5.0 installs and runs everything, as in CI; Node.js and npm are not needed
 
 - Pages must read without JavaScript, and motion goes inside the `prefers-reduced-motion: no-preference` block of `src/styles/global.css`
 - Keep post URLs stable (`build.format: 'file'`, `posts/<path under blog>`)
-- Every post needs `date`, `authors` and a truncate marker
+- Every post needs `date` and `authors`; the truncate marker is optional
 - `static/service-worker.js` removes the old VuePress service worker from visitors' browsers; keep it for now

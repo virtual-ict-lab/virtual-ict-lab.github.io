@@ -27,8 +27,8 @@ async function toPost(entry: CollectionEntry<'blog'>) {
   const title = body.match(/^# (.+)$/m)?.[1].trim()
   if (!title) throw new Error(`${entry.filePath}: a "# title" heading is required`)
   const marker = entry.filePath!.endsWith('.mdx') ? /\{\/\*\s*truncate\s*\*\/\}/ : /<!--\s*truncate\s*-->/
-  const [intro, rest] = body.split(marker)
-  if (rest === undefined) throw new Error(`${entry.filePath}: the truncate marker is required`)
+  // Without the marker the whole post counts as the intro
+  const [intro, rest = ''] = body.split(marker)
 
   const authors = await Promise.all(
     entry.data.authors.map(async (ref) => {
