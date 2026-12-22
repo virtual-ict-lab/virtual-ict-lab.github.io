@@ -40,8 +40,8 @@ jobs:
         env:
           NODE_OPTIONS: --max_old_space_size=8192
         run: |-
-          npm run docs:build
-          > docs/.vuepress/dist/.nojekyll
+          npm run build
+          > build/.nojekyll
 
       - name: Deploy Docs
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -49,4 +49,4 @@ jobs:
         with:
           # This is the branch where the docs are deployed to
           branch: gh-pages
-          folder: docs/.vuepress/dist
+          folder: build

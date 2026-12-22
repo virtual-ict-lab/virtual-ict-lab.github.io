@@ -1,0 +1,68 @@
+@import 'katex/dist/katex.min.css';
+
+:root {
+  --ifm-color-primary: #8839ef;
+  --ifm-color-primary-dark: #7a1fed;
+  --ifm-color-primary-darker: #7114e8;
+  --ifm-color-primary-darkest: #5d10bf;
+  --ifm-color-primary-light: #9653f1;
+  --ifm-color-primary-lighter: #9d60f2;
+  --ifm-color-primary-lightest: #b284f5;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #cba6f7;
+  --ifm-color-primary-dark: #b882f4;
+  --ifm-color-primary-darker: #ae70f3;
+  --ifm-color-primary-darkest: #9139ee;
+  --ifm-color-primary-light: #decafa;
+  --ifm-color-primary-lighter: #e8dcfc;
+  --ifm-color-primary-lightest: #ffffff;
+}
+
+.author-profile {
+  margin: 1.5rem 0;
+}
+
+.link-card {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: var(--ifm-paragraph-margin-bottom);
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  color: inherit;
+}
+
+.link-card:hover {
+  border-color: var(--ifm-color-primary);
+  color: inherit;
+  text-decoration: none;
+}
+
+.link-card__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+}
+
+.link-card__title {
+  font-weight: 600;
+}
+
+.link-card__description,
+.link-card__host {
+  overflow: hidden;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.link-card__image {
+  width: 30%;
+  max-height: 7rem;
+  object-fit: cover;
+}

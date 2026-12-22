@@ -1,0 +1,120 @@
+---
+date: 2026-10-13
+authors: [vict]
+tag:
+  - テンプレート
+  - 便利な記事
+---
+# Markdown装飾一覧
+
+これは，記事を書く際に使える装飾一覧です．`.md` は普通のMarkdown，`.mdx` はReactコンポーネントも使えます．
+
+{/* truncate */}
+
+## 基本の Markdown
+
+**太字**、_斜体_、~~取り消し線~~、`インラインコード`
+
+- 箇条書き
+  - ネスト
+
+> 引用
+
+| 列A | 列B |
+| --- | --- |
+| 1   | 2   |
+
+![画像の代替テキスト](/icons/icon-512.png)
+
+## リンクカード
+
+URLだけの行は，リンク先のプレビューになります．
+
+```md
+https://github.com/virtual-ict-lab/virtual-ict-lab.github.io
+```
+
+https://github.com/virtual-ict-lab/virtual-ict-lab.github.io
+
+## 脚注
+
+本文に補足[^note]を付けられます．
+
+[^note]: これは補足の脚注です．
+
+## 注意書き
+
+:::tip[ヒント]
+ヒント
+:::
+
+:::info
+情報
+:::
+
+:::warning
+警告
+:::
+
+:::danger
+危険
+:::
+
+<details>
+<summary>クリックして展開</summary>
+
+隠れている内容
+
+</details>
+
+## コードブロック
+
+```rust title="main.rs" {2} showLineNumbers
+fn main() {
+    println!("Hello, World");
+}
+```
+
+## タブ（`.mdx` のみ）
+
+<Tabs>
+<TabItem value="rust" label="Rust">
+
+```rust
+println!("Hello");
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+```python
+print("Hello")
+```
+
+</TabItem>
+</Tabs>
+
+## 数式
+
+$$
+a^2 + b^2 = c^2
+$$
+
+インライン数式：$E = mc^2$
+
+## 図（Mermaid）
+
+```mermaid
+flowchart LR
+  A[右足を出す] --> B[左足を出す]
+  B --> C[前に進む]
+```
+
+## プロフィールカード（`.mdx` のみ）
+
+<AuthorProfile
+  name="Virtual ICT Lab"
+  avatar="/icons/icon-192.png"
+  bio="ICTの学びと実践を共有しています。"
+  links={[{ label: 'GitHub', url: 'https://github.com/virtual-ict-lab' }]}
+/>
