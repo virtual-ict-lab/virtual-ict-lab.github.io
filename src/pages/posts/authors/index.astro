@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import Avatar from '../../../components/Avatar.astro'
 import Blog from '../../../layouts/Blog.astro'
 import { getPosts } from '../../../lib/posts'
 
@@ -11,7 +12,7 @@ const authors = await getCollection('authors')
   <ul class="space-y-4">
     {authors.filter(({ data }) => data.page).map(({ id, data }) => (
       <li class="flex items-center gap-3">
-        {data.image_url && <img class="size-12 rounded-full" src={data.image_url} alt="" />}
+        <Avatar name={data.name} image={data.image_url} class="size-12 text-xl" />
         <a class="font-bold text-primary" href={`/posts/authors/${id}`}>{data.name}</a>
         <span class="text-sm">{posts.filter((post) => post.authors.some((author) => author.id === id)).length}件</span>
       </li>

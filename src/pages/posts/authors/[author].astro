@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import Avatar from '../../../components/Avatar.astro'
 import PostList from '../../../components/PostList.astro'
 import Blog from '../../../layouts/Blog.astro'
 import { getPosts } from '../../../lib/posts'
@@ -17,7 +18,7 @@ const { id, name, url, image_url, posts } = Astro.props
 ---
 <Blog title={`${name}の記事`}>
   <div class="mb-8 flex items-center gap-4">
-    {image_url && <img class="size-16 rounded-full" src={image_url} alt="" />}
+    <Avatar name={name} image={image_url} class="size-16 text-2xl" />
     <h1 class="text-[2rem] font-bold">{name}の記事（{posts.length}件）</h1>
     {url && <a class="text-primary" href={url} target="_blank" rel="noopener noreferrer">GitHub</a>}
   </div>

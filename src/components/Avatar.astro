@@ -1,0 +1,14 @@
+---
+// The initial stands in for an author without `image_url` in blog/authors.yml
+interface Props {
+  name: string
+  image?: string
+  class: string
+}
+const { name, image, class: className } = Astro.props
+---
+{image ? (
+  <img class:list={['rounded-full bg-white dark:bg-neutral-900', className]} src={image} alt="" />
+) : (
+  <span class:list={['flex shrink-0 items-center justify-center rounded-full bg-neutral-200 font-bold uppercase dark:bg-neutral-700', className]} aria-hidden="true">{name[0]}</span>
+)}

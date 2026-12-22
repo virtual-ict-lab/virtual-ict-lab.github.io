@@ -1,13 +1,31 @@
 ---
 import Blog from '../../layouts/Blog.astro'
 import { formatDate, getPosts, groupByYear } from '../../lib/posts'
+
+const posts = await getPosts()
+const years = groupByYear(posts)
+// Like a route map: one straight line with a station for each post
+const line = 'absolute left-2 w-1 bg-primary'
 ---
 <Blog title="タイムライン">
   <h1 class="text-[2rem] font-bold">タイムライン</h1>
-  {groupByYear(await getPosts()).map(([year, posts]) => (
-    <h2 class="mt-8 mb-3 text-2xl font-bold">{year}</h2>
-    <ul class="space-y-3">
-      {posts.map((post) => <li><a class="hover:text-primary" href={post.url}>{formatDate(post.date)} - {post.title}</a></li>)}
+  {years.map(([year, inYear], i) => (
+    <div class="relative pt-8 pb-2 pl-10">
+      {/* The line runs on past the later years' headings */}
+      {i > 0 && <span class:list={[line, 'inset-y-0']} aria-hidden="true" />}
+      <h2 class="text-2xl font-bold">{year}</h2>
+    </div>
+    <ul>
+      {inYear.map((post) => (
+        <li class="relative py-3 pl-10">
+          <span class:list={[line, post === posts[0] ? 'top-6' : 'top-0', post === posts.at(-1) ? 'h-6' : 'bottom-0']} aria-hidden="true" />
+          <span class="absolute top-6 left-2.5 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-primary bg-white dark:bg-neutral-900" aria-hidden="true" />
+          <a class="font-bold hover:text-primary" href={post.url}>{post.title}</a>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400">
+            <time datetime={post.date.toISOString()}>{formatDate(post.date)}</time> · {post.authors.map((author) => author.name).join('、')}
+          </p>
+        </li>
+      ))}
     </ul>
   ))}
 </Blog>

@@ -1,4 +1,5 @@
 ---
+import Avatar from './Avatar.astro'
 import { formatDate, type Post } from '../lib/posts'
 
 interface Props {
@@ -14,10 +15,8 @@ const showAuthors = post.authors.length > 1 || post.authors[0].id !== pageAuthor
     <div class="flex items-center gap-2">
       {/* Overlapped like GitHub's co-authors */}
       <span class="flex -space-x-2" aria-hidden="true">
-        {post.authors.map((author) => author.image_url ? (
-          <img class="size-7 rounded-full bg-white ring-2 ring-white dark:bg-neutral-900 dark:ring-neutral-900" src={author.image_url} alt="" />
-        ) : (
-          <span class="flex size-7 items-center justify-center rounded-full bg-neutral-200 text-xs font-bold uppercase ring-2 ring-white dark:bg-neutral-700 dark:ring-neutral-900">{author.name[0]}</span>
+        {post.authors.map((author) => (
+          <Avatar name={author.name} image={author.image_url} class="size-7 text-xs ring-2 ring-white dark:ring-neutral-900" />
         ))}
       </span>
       <ul class="flex flex-wrap font-bold">
