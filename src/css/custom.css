@@ -23,3 +23,20 @@
 .author-profile {
   margin: 1.5rem 0;
 }
+
+.footnote-source-preview {
+  position: fixed;
+  z-index: 300;
+  box-sizing: border-box;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+  box-shadow: var(--ifm-global-shadow-md);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.footnote-source-preview p {
+  margin: 0.5rem 0;
+}
