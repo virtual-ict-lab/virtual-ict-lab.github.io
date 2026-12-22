@@ -10,6 +10,7 @@ const articles = useBlogType('article')
   <ParentLayout>
     <template #page>
       <main class="page">
+        <h1 class="visually-hidden">記事一覧</h1>
         <ArticleList :items="articles.items" />
       </main>
     </template>

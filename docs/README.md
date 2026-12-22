@@ -1,8 +1,8 @@
 ---
 home: true
-title: ようこそ
+title: バーチャルICTラボ (vICT)
 heroText: vICT (Virtual ICT Lab)
-tagline:   
+tagline: バーチャルICTラボ
 heroImage: icons/icon-512.png
 actions:
   - text: 記事を読む

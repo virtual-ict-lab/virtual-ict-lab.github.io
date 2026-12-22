@@ -6,6 +6,7 @@ import { photoSwipePlugin } from '@vuepress/plugin-photo-swipe'
 import { pwaPlugin } from '@vuepress/plugin-pwa'
 import { readingTimePlugin } from '@vuepress/plugin-reading-time'
 import { redirectPlugin } from '@vuepress/plugin-redirect'
+import { seoPlugin } from '@vuepress/plugin-seo'
 import { mdEnhancePlugin } from 'vuepress-plugin-md-enhance'
 import { markdownChartPlugin } from '@vuepress/plugin-markdown-chart'
 import { shikiPlugin } from '@vuepress/plugin-shiki'
@@ -14,15 +15,38 @@ import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
 
+const hostname = 'https://virtual-ict-lab.github.io/'
+const siteName = 'Virtual ICT Lab'
+
+const isPost = (page) => page.filePathRelative?.startsWith('posts/') ?? false
+
+// Plain text of the body without its title and table of contents
+const describe = (html) => {
+  const text = html
+    .replace(/<!--[\s\S]*?-->|<(h1|nav|style|script)[\s>][\s\S]*?<\/\1>/g, ' ')
+    .replace(/<p class="hint-container-title">.*?<\/p>/g, '')
+    // Blocks are on lines of their own, so dropping tags keeps them apart
+    // without putting spaces around inline ones in Japanese text
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return text.length > 120 ? `${text.slice(0, 119)}…` : text
+}
+
 export default defineUserConfig({
   lang: 'ja-JP',
   shouldPrefetch: false,
 
-  title: 'Virtual ICT Lab',
-  description: 'ICTの学びと実践を共有するブログ',
+  title: siteName,
+  description: 'バーチャルICTラボ（vICT）は，ICTの学びと実践を共有するブログです',
 
   theme: defaultTheme({
-    hostname: 'https://virtual-ict-lab.github.io/',
+    hostname,
     lastUpdated: false,
     contributors: false,
     themePlugins: {
@@ -30,7 +54,8 @@ export default defineUserConfig({
       copyCode: { showInMobile: true },
       tab: { tabs: true, codeTabs: true },
       sitemap: true,
-      seo: true,
+      // Registered in `plugins`, after the blog plugin
+      seo: false,
       mediumZoom: false,
       hint: true,
       nprogress: true,
@@ -56,7 +81,7 @@ export default defineUserConfig({
     note: '補足',
 
     navbar: [
-      '/',
+      { text: 'ようこそ', link: '/' },
       {
         text: '記事',
         link: '/article/',
@@ -78,6 +103,25 @@ export default defineUserConfig({
       extendsPage(page) {
         const content = page.contentRendered.replace(/<!--[\s\S]*?-->/g, '')
         page.data.hasPageMeta = /<(?:PageMeta|page-meta)(?=[\s/>])/.test(content)
+
+        const { frontmatter } = page
+        if (!frontmatter.description && !frontmatter.home) {
+          const description =
+            typeof frontmatter.excerpt === 'string'
+              ? frontmatter.excerpt
+              : describe(content)
+          if (description) frontmatter.description = description
+        }
+
+        // The template is filled with placeholder text. Set here, not in its
+        // frontmatter, so that articles copied from it stay indexable
+        if (page.filePathRelative === 'posts/template.md') {
+          frontmatter.sitemap = false
+          frontmatter.head = [
+            ...(frontmatter.head ?? []),
+            ['meta', { name: 'robots', content: 'noindex' }],
+          ]
+        }
       },
     },
     markdownExtPlugin({ footnote: true, cjkFriendly: false }),
@@ -86,7 +130,7 @@ export default defineUserConfig({
     readingTimePlugin(),
     photoSwipePlugin(),
     feedPlugin({
-      hostname: 'https://virtual-ict-lab.github.io/',
+      hostname,
       rss: true,
       atom: true,
       json: true,
@@ -138,7 +182,8 @@ export default defineUserConfig({
           // Support manually set excerpt through frontmatter
           typeof frontmatter.excerpt === 'string'
             ? frontmatter.excerpt
-            : data?.excerpt || '',
+            : // A list page has its own h1, and the card shows the title
+              (data?.excerpt || '').replace(/<h1[\s>][\s\S]*?<\/h1>/g, ''),
       }),
 
       // Generate excerpt for all pages excerpt those users choose to disable
@@ -155,10 +200,12 @@ export default defineUserConfig({
           itemLayout: 'Tag',
           frontmatter: () => ({
             title: 'タグ',
+            description: `${siteName}の記事のタグ一覧`,
             sidebar: false,
           }),
           itemFrontmatter: (name) => ({
             title: `タグ: ${name}`,
+            description: `${siteName}の「${name}」タグの記事一覧`,
             sidebar: false,
           }),
         },
@@ -172,6 +219,7 @@ export default defineUserConfig({
           layout: 'Article',
           frontmatter: () => ({
             title: '記事一覧',
+            description: `${siteName}の記事一覧`,
             sidebar: false,
           }),
           // Sort pages with time and sticky
@@ -203,11 +251,26 @@ export default defineUserConfig({
           layout: 'Timeline',
           frontmatter: () => ({
             title: 'タイムライン',
+            description: `${siteName}の記事を新しい順に並べたタイムライン`,
             sidebar: false,
           }),
         },
       ],
       hotReload: true,
+    }),
+    // Must stay after blogPlugin, or the pages it generates get no tags
+    seoPlugin({
+      hostname,
+      canonical: hostname,
+      fallBackImage: `${hostname}icons/icon-512.png`,
+      isArticle: isPost,
+      ogp: (ogp) => ({ 'twitter:card': 'summary', ...ogp }),
+      jsonLd: (jsonLd, page) => {
+        if (page.frontmatter.home)
+          return { '@context': 'https://schema.org', '@type': 'WebSite', name: siteName, alternateName: ['バーチャルICTラボ', 'vICT'], url: hostname }
+        if (jsonLd.author?.length === 0) delete jsonLd.author
+        return jsonLd
+      },
     }),
   ],
 

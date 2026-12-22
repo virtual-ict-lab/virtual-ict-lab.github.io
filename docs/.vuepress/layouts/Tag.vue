@@ -1,17 +1,19 @@
 <script setup>
 import { useBlogCategory } from '@vuepress/plugin-blog/client'
 import ParentLayout from '@vuepress/theme-default/layouts/Layout.vue'
-import { RouteLink, useRoutePath } from 'vuepress/client'
+import { RouteLink, usePageData, useRoutePath } from 'vuepress/client'
 import ArticleList from '../components/ArticleList.vue'
 
 const tagMap = useBlogCategory('tag')
 const routePath = useRoutePath()
+const page = usePageData()
 </script>
 
 <template>
   <ParentLayout>
     <template #page>
       <main class="page">
+        <h1 class="visually-hidden">{{ page.title }}</h1>
         <div class="tag-wrapper">
           <RouteLink
             v-for="({ items, path }, name) in tagMap.map"
