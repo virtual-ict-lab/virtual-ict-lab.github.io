@@ -15,7 +15,7 @@ A Japanese blog built with Astro 7, React and Tailwind CSS 4, deployed to GitHub
 
 ## Commands
 
-Bun 1.5.0 installs and Node.js 22 (22.23.4 or newer) runs, as in CI: `bun install --frozen-lockfile`, `bun run start`, `bun run build`, `bun run serve`. Commit `bun.lock` with dependency changes. There are no tests; the build is the check, and fails on broken links. Search only works on a built site.
+Bun 1.5.0 installs and builds, as in CI; `start` and `serve` run on Node.js 22 (22.23.4 or newer): `bun install --frozen-lockfile`, `bun run start`, `bun run build`, `bun run serve`. Commit `bun.lock` with dependency changes. There are no tests; the build is the check, and fails on broken links. Search only works on a built site.
 
 ## Rules
 

@@ -63,7 +63,8 @@ async function writeFeeds(out, pages) {
     const content = html.match(/<post-body[^>]*>(.*)<\/post-body>/s)[1]
     posts.push({ ...JSON.parse(meta[1]), content: content.replace(/(href|src)="\//g, `$1="${SITE}/`) })
   }
-  posts.sort((a, b) => b.date.localeCompare(a.date))
+  // Same order as getPosts(), whatever order the runtime lists the files in
+  posts.sort((a, b) => b.date.localeCompare(a.date) || b.url.localeCompare(a.url))
 
   const feed = new Feed({
     id: `${SITE}/posts`,
