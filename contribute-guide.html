@@ -37,7 +37,7 @@
 <span class="line"><span style="color:#24292E;--shiki-dark:#FF79C6">  -</span><span style="color:#032F62;--shiki-dark:#F1FA8C"> Tech</span></span>
 <span class="line"><span style="color:#6F42C1;--shiki-dark:#F8F8F2">---</span></span></code></pre>
 <p><code>authors</code> は <code>blog/authors.yml</code> に登録した名前です．初めて書くときは自分を追加してください．</p>
-<p>本文の冒頭の後に <code>&#x3C;!-- truncate --></code>（<code>.mdx</code> では <code>{/* truncate */}</code>）を置きます．必須です．記事一覧には <code>description</code> が出ます．ない場合は，マーカーより前の本文（空ならその後の本文）の冒頭が文字だけで出ます．</p>
+<p>本文の冒頭の後に <code>&#x3C;!-- truncate --></code>（<code>.mdx</code> では <code>{/* truncate */}</code>）を置けます（任意）．記事一覧には <code>description</code> が出ます．ない場合は本文の冒頭が文字だけで出ます．マーカーを置くと，それより前の本文（空ならその後の本文）が使われます．</p>
 <p>最終更新日時はGit履歴，読了目安は本文から自動で表示されます．</p>
 <h3 id="脚注出典">脚注・出典</h3>
 <p>本文に <code>[^名前]</code> を書き，<code>[^名前]: 内容</code> で脚注を定義します．</p>
