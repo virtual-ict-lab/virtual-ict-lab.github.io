@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[6445],{6445(a,e,r){r.d(e,{createInfoServices:()=>c.v});var c=r(4614);r(4954)}}]);

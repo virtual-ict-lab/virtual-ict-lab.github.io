@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[8875],{5633(a){a.exports=JSON.parse('{"metadata":{"permalink":"/posts","page":1,"postsPerPage":10,"totalPages":1,"totalCount":5,"blogDescription":"Virtual ICT Lab\u306e\u8a18\u4e8b\u4e00\u89a7","blogTitle":"\u8a18\u4e8b\u4e00\u89a7"}}')}}]);

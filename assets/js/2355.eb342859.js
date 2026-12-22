@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[2355],{2355(a,e,r){r.d(e,{createEventModelingServices:()=>i.g});var i=r(2688);r(4954)}}]);

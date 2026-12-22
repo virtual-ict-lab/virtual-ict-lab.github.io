@@ -1,3 +1,4 @@
-Sitemap: https://virtual-ict-lab.github.io/sitemap.xml
-User-agent:*
+User-agent: *
 Disallow:
+
+Sitemap: https://virtual-ict-lab.github.io/sitemap.xml

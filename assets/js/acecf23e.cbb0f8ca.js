@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[1903],{1912(a){a.exports=JSON.parse('{"blogBasePath":"/posts","blogTitle":"\u8a18\u4e8b\u4e00\u89a7","authorsListPath":"/posts/authors"}')}}]);

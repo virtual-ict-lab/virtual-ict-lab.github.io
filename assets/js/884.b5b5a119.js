@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkvirtual_ict_lab)?self.webpackChunkvirtual_ict_lab:self.webpackChunkvirtual_ict_lab=[]).push([[884],{884(a,e,r){r.d(e,{createTreemapServices:()=>c.d});var c=r(6527);r(4954)}}]);
